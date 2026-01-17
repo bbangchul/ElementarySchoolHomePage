@@ -1,0 +1,519 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Malgun Gothic', Arial, sans-serif;
+    font-size: 14px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0 5%;
+    line-height: 1.6;
+    color: #eee;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+.video-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.video-background video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Glassmorphism 공통 스타일 */
+.glass-card, .top-header, .main-nav, .quick-menu-item, .notice-item, 
+.sidebar-section, .photo-item, .banner-section, footer {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.glass-card {
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+/* 상단 헤더 */
+.top-header {
+    padding: 10px 0;
+    margin-top: 20px;
+}
+
+.top-header-content {
+    width: 100%;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    background-image: url('/images/school.png');
+    background-size: cover;
+    width: 200px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: left;
+}
+
+.top-nav {
+    display: flex;
+    gap: 10px;
+    margin-left: auto;
+}
+
+.top-nav a {
+    text-decoration: none;
+    color: #fff;
+    font-size: 14px;
+    padding: 8px 15px;
+    border-radius: 8px;
+    transition: background-color 0.3s;
+}
+
+.top-nav a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+}
+
+.search-box input {
+    padding: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    width: 200px;
+    outline: none;
+    color: #fff;
+}
+
+.search-box input::placeholder {
+    color: #ddd;
+}
+
+.search-box button {
+    background: none;
+    border: none;
+    margin-left: -35px;
+    cursor: pointer;
+    color: #fff;
+}
+
+/* 메인 네비게이션 영역 */
+.main-nav {
+    margin-top: 15px; /* 네비게이션을 위쪽에서 15px 내려줌 */
+    position: relative; /* 서브메뉴의 절대위치 기준점이 됨 */
+    z-index: 100; /* 다른 요소 위에 표시되도록 z축 순서 설정 */
+}
+
+.main-nav-content {
+    width: 100%; /* 가로 전체 차지 */
+    padding: 0 20px; /* 좌우 20px 안쪽 여백 */
+    margin: 0; /* 바깥 여백 제거 */
+    display: flex; /* 가로 정렬 플렉스박스 */
+    justify-content: space-around; /* 메뉴 아이템들을 균등 간격으로 배치 */
+}
+
+.main-menu-row {
+    list-style: none; /* li 앞의 기본 불릿 제거 */
+    margin: 0; /* ul의 바깥 여백 제거 */
+    padding: 0; /* ul의 안쪽 여백 제거 */
+    display: grid; /* CSS Grid 사용 */
+    grid-template-columns: repeat(9, 1fr); /* 9개의 동일한 너비 컬럼 */
+    gap: 30px; /* 메뉴 아이템 사이 간격 30px */
+    align-items: stretch; /* 세로방향으로 높이를 동일하게 맞춤 */
+    width: 100%; /* 가로 전체 차지 */
+}
+
+.main-menu-row > li {
+    position: relative; /* li 안의 서브메뉴 위치 기준점 */
+}
+
+.main-menu-row > li > a {
+    display: flex; /* 메뉴 링크를 플렉스 박스로 */
+    align-items: center; /* 세로 가운데 정렬 */
+    justify-content: center; /* 가로 가운데 정렬 */
+    height: 60px; /* 메뉴 높이 60px */
+    color: #fff; /* 글씨 색 흰색 */
+    text-decoration: none; /* 밑줄 제거 */
+    font-size: 12px; /* 글자 크기 */
+    font-weight: 500; /* 글자 두께 중간 */
+    letter-spacing: 1.5px; /* 글자 사이 간격 */
+    padding: 0 15px; /* 좌우 여백 15px */
+}
+
+.main-menu-row > li > a:hover {
+    background-color: rgba(255, 255, 255, 0.2); /* 마우스 올리면 배경 반투명 흰색 */
+}
+
+.main-nav .submenu {
+    display: none; /* 기본적으로 서브메뉴 숨김 */
+    position: absolute; /* 부모 li를 기준으로 절대 위치 */
+    top: 100%; /* 부모 메뉴 바로 아래에 위치 */
+    min-width: 141px; /* 최소 너비 140px */
+    background: rgba(255, 255, 255, 0.05); /* 반투명 흰색 배경 */
+    border: 1px solid rgba(255, 255, 255, 0.1); /* 테두리 반투명 흰색 */
+    padding: 15px; /* 서브메뉴 안쪽 여백 */
+    z-index: 50; /* 다른 요소 위에 표시 */
+}
+
+.main-menu-row > li:hover .submenu {
+    display: block; /* 부모 li에 마우스 올리면 서브메뉴 표시 */
+}
+
+.main-nav .submenu a {
+    display: block; /* a 태그를 블록 요소로 */
+    text-align: center; /* 글씨 가운데 정렬 */
+    font-size: 11px; /* 글자 크기 */
+    font-weight: 500; /* 글자 두께 중간 */
+    border-radius: 8px; /* 모서리 둥글게 */
+    line-height: 1.8; /* 줄 간격 */
+    color: #fff; /* 글씨 색 흰색 */
+    text-decoration: none; /* 밑줄 제거 */
+    padding: 8px 12px; /* 안쪽 여백 */
+    margin-bottom: 3px; /* 아래쪽 간격 */
+    letter-spacing: 0.5px; /* 글자 간격 */
+}
+
+.main-nav .submenu a:hover {
+    background-color: rgba(255, 255, 255, 0.2); /* 서브메뉴에 마우스 올리면 배경 반투명 흰색 */
+}
+
+/* 메인 콘텐츠 */
+.main-container {
+    width: 100%;
+    margin: 0;
+    padding: 20px 0;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+}
+
+.left-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.school-image {
+    width: 100%;
+    height: 350px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.school-building {
+    width: 90%;
+    height: 90%;
+    background-image: url('../images/school_structure.jpg');
+    background-size: cover;
+    border-radius: 8px;
+}
+
+/* 퀵 메뉴 */
+.quick-menu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: 15px;
+}
+
+.quick-menu-item {
+    padding: 15px;
+    text-align: center;
+    text-decoration: none;
+    color: #fff;
+    font-weight: 500;
+    transition: all 0.3s;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.quick-menu-item:hover {
+    transform: translateY(-10px);
+    background: rgba(255, 255, 255, 0.25);
+}
+
+/* 알림 섹션 */
+.notice-section {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.notice-item {
+    padding: 15px;
+    color: white;
+    font-weight: 500;
+    text-align: center;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 오른쪽 사이드바 */
+.right-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.sidebar-section {
+    padding: 25px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+.section-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #fff;
+    text-decoration: none;
+}
+
+.more-link {
+    font-size: 14px;
+    color: #eee;
+    text-decoration: none;
+}
+
+.section-title-notice {
+    font-size: 18px;
+    font-weight: bold;
+    color: #fff;
+    text-decoration: none;
+}
+
+.section-title-notice:hover {
+    color: #cccccc;
+}
+
+.section-title-notice:focus{
+    color: #ffdd9d;
+    margin-left: 5px;
+}
+
+
+
+.notice-list {
+    list-style: none;
+}
+
+.notice-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 14px;
+    color: #eee;
+}
+
+.notice-list li:last-child {
+    border-bottom: none;
+}
+
+.notice-list li::before {
+    content: "•";
+    color: rgba(255, 255, 255, 0.8);
+    margin-right: 10px;
+}
+.homework-list {
+    list-style: none;
+}
+
+.homework-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 14px;
+    color: #eee;
+}
+
+.homework-list li:last-child {
+    border-bottom: none;
+}
+
+.homework-list li::before {
+    content: "•";
+    color: rgba(255, 255, 255, 0.8);
+    margin-right: 10px;
+}
+
+.notice-list:focus,
+.homework-list:focus {
+    color: #ffdd9d;      /* 글자색 변경 */
+}
+
+/* 한글 설명: ul에 포커스가 갔을 때 하위 li의 글자색도 변경 */
+.notice-list:focus li,
+.homework-list:focus li {
+    color: #ffdd9d;
+}
+
+/* 포토 갤러리 */
+.photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    margin-bottom: 20px;
+}
+
+.photo-item {
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    text-align: center;
+    font-size: 12px;
+    color: #fff;
+    transition: transform 0.3s;
+    padding: 10px;
+}
+
+.photo-item:hover {
+    transform: translateY(-10px);
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.photo-placeholder {
+    width: 100%;
+    flex-grow: 1;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+    margin-bottom: 4px;
+}
+
+.photo-item span {
+    background: rgba(0, 0, 0, 0.4);
+    padding: 2px;
+    border-radius: 5px;
+}
+
+/* 배너 섹션 */
+.banner-section {
+    padding: 20px;
+    margin-top: 20px;
+    width: 100%;
+    grid-column: 1 / span 2;
+}
+
+.banner-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+}
+
+.banner-item {
+    aspect-ratio: 16/9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: white;
+    font-weight: 500;
+    transition: transform 0.3s;
+}
+
+.banner-item:hover {
+    transform: translateY(-3px);
+}
+
+/* 푸터 */
+footer {
+    padding: 30px 20px;
+    margin-top: 40px;
+    text-align: center;
+    width: 100%;
+}
+
+.footer-content p {
+    font-size: 12px;
+    color: #eee;
+    margin-bottom: 5px;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.2);
+}
+
+/* 반응형 */
+@media (max-width: 768px) {
+    body {
+        padding: 0 3%;
+    }
+    
+    .main-container {
+        grid-template-columns: 1fr;
+        padding: 15px 0;
+    }
+
+    .quick-menu, .banner-grid {
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    }
+
+    .top-header-content {
+        flex-direction: column;
+        gap: 15px;
+        padding: 0 15px;
+    }
+
+    .main-nav-content {
+        flex-direction: column;
+        align-items: center;
+        padding: 0 15px;
+    }
+    
+    .main-menu-row {
+        gap: 15px;
+    }
+    
+    .main-menu-row > li > a {
+        letter-spacing: 0.5px;
+        font-size: 14px;
+    }
+    
+    footer {
+        padding: 30px 15px;
+    }
+}

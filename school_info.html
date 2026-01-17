@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>school_info</title>
+    <link rel="stylesheet" href="css/style_glass.css">
+    <style>
+        .main-container {
+            display: block; /* Override grid layout from main CSS */
+            padding: 0; /* Reset padding if needed */
+        }
+
+        /* 학교현황 페이지 전용 스타일 */
+        .page-header {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 20px;
+        }
+
+        .content-container {
+            display: grid;
+            grid-template-columns: 50% 50%;
+            margin: 40px 0;
+        }
+
+        .welcome-section {
+            padding: 30px;
+            border-radius: 15px;
+            background: rgba(144, 238, 144, 0.2);
+            border: 2px solid rgba(144, 238, 144, 0.3);
+        }
+
+        .welcome-section h3 {
+            font-size: 26px;
+            color: #fff;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .welcome-text {
+            font-size: 22px;
+            line-height: 1.8;
+            color: #eee;
+            margin-bottom: 15px;
+        }
+
+        .highlight-text {
+            font-size: 24px;
+            color: #ff6b6b;
+            font-weight: bold;
+        }
+
+        .school-info-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .table-header {
+            background: rgba(100, 150, 255, 0.2);
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            color: #fff;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .school-info-table th {
+            background: rgba(70, 130, 180, 0.3);
+            color: #fff;
+            padding: 12px;
+            text-align: center;
+            font-weight: bold;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .school-info-table td {
+            padding: 10px 15px;
+            color: #eee;
+            text-align: center;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .school-info-table th:last-child,
+        .school-info-table td:last-child {
+            border-right: none;
+        }
+
+        .school-info-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+    </style>
+</head>
+
+<body>
+    <div class="video-background">
+        <video autoplay muted loop>
+            <source src="images/large.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <!-- 상단 헤더 -->
+    <header class="top-header">
+        <div class="top-header-content">
+            <div class="logo-section">
+                <div class="logo" onclick="location.href='index.html'">
+                </div>
+            </div>
+            <nav class="top-nav">
+                <a href="#">홈</a>
+                <a href="#">로그인</a>
+                <a href="#">학교 회원가입</a>
+                <a href="#">사이트맵</a>
+            </nav>
+            <div class="search-box">
+                <input type="text" placeholder="검색어를 입력하세요">
+                <button>🔍</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 메인 네비게이션 -->
+    <nav class="main-nav">
+        <div class="main-nav-content">
+            <ul class="main-menu-row">
+                <li class="has-submenu">
+                    <a href="#">학교 소개</a>
+                    <div class="submenu" role="menu">
+                        <a href="#">학교장 인사말</a>
+                        <a href="#">청렴사랑방</a>
+                        <a href="#">교직원현황</a>
+                        <a href="#" class="active">학교현황</a>
+                        <a href="#">학교연혁</a>
+                        <a href="#">학교상징</a>
+                        <a href="#">교육목표</a>
+                        <a href="#">특색교육</a>
+                        <a href="#">학교역사</a>
+                        <a href="#">역도</a>
+                    </div>
+                </li>
+                <li class="has-submenu">
+                    <a href="#">학교 소식</a>
+                    <div class="submenu" role="menu">
+                        <a href="#">공지사항</a>
+                        <a href="#">가정통신문</a>
+                        <a href="#">교육일정</a>
+                        <a href="#">학교앨범</a>
+                        <a href="#">보건소식</a>
+                        <a href="#">도서관소식</a>
+                        <a href="#">학교급식안내</a>
+                    </div>
+                </li>
+                <li class="has-submenu">
+                    <a href="#">교직원 마당</a>
+                    <div class="submenu" role="menu">
+                        <a href="#">공지사항</a>
+                        <a href="#">가정통신문</a>
+                        <a href="#">교육일정</a>
+                        <a href="#">학교앨범</a>
+                        <a href="#">보건소식</a>
+                        <a href="#">도서관소식</a>
+                        <a href="#">학교급식안내</a>
+                    </div>
+                </li>
+                <li class="has-submenu">
+                    <a href="#">우리들 마당</a>
+                    <div class="submenu" role="menu">
+                        <a href="#">공지사항</a>
+                        <a href="#">가정통신문</a>
+                        <a href="#">교육일정</a>
+                        <a href="#">학교앨범</a>
+                        <a href="#">보건소식</a>
+                        <a href="#">도서관소식</a>
+                        <a href="#">학교급식안내</a>
+                    </div>
+                </li>
+                <li class="has-submenu">
+                    <a href="#">열린 마당</a>
+                    <div class="submenu" role="menu">
+                        <a href="#">공지사항</a>
+                        <a href="#">가정통신문</a>
+                        <a href="#">교육일정</a>
+                        <a href="#">학교앨범</a>
+                        <a href="#">보건소식</a>
+                        <a href="#">도서관소식</a>
+                        <a href="#">학교급식안내</a>
+                    </div>
+                </li>
+                <li class="has-submenu">
+                    <a href="#">유치원 마당</a>
+                    <div class="submenu" role="menu">
+                        <a href="#">공지사항</a>
+                        <a href="#">가정통신문</a>
+                        <a href="#">교육일정</a>
+                        <a href="#">학교앨범</a>
+                        <a href="#">보건소식</a>
+                        <a href="#">도서관소식</a>
+                        <a href="#">학교급식안내</a>
+                    </div>
+                </li>
+                <li class="has-submenu">
+                    <a href="#">정보공개마당</a>
+                    <div class="submenu" role="menu">
+                        <a href="#">공지사항</a>
+                        <a href="#">가정통신문</a>
+                        <a href="#">교육일정</a>
+                        <a href="#">학교앨범</a>
+                        <a href="#">보건소식</a>
+                        <a href="#">도서관소식</a>
+                        <a href="#">학교급식안내</a>
+                    </div>
+                </li>
+                <li class="has-submenu">
+                    <a href="#">전자민원</a>
+                    <div class="submenu" role="menu">
+                        <a href="#">공지사항</a>
+                        <a href="#">가정통신문</a>
+                        <a href="#">교육일정</a>
+                        <a href="#">학교앨범</a>
+                        <a href="#">보건소식</a>
+                        <a href="#">도서관소식</a>
+                        <a href="#">학교급식안내</a>
+                    </div>
+                </li>
+                <li class="has-submenu">
+                    <a href="#">돌봄학교</a>
+                    <div class="submenu" role="menu">
+                        <a href="#">공지사항</a>
+                        <a href="#">가정통신문</a>
+                        <a href="#">교육일정</a>
+                        <a href="#">학교앨범</a>
+                        <a href="#">보건소식</a>
+                        <a href="#">도서관소식</a>
+                        <a href="#">학교급식안내</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 페이지 헤더 -->
+    <div class="page-header">
+        <h1 class="page-title">학교현황</h1>
+    </div>
+
+    <!-- 메인 콘텐츠 -->
+    <main class="main-container">
+        <div class="content-container">
+            <!-- 환영 메시지 섹션 -->
+            <div class="welcome-section glass-card">
+                <h3>반갑습니다.</h3>
+                <p class="welcome-text">
+                    <span class="highlight-text">새롭・기쁨・나눔</span>으로 꿈과 <span class="highlight-text">행복</span>이 숨쉬는<br>
+                    신명나는 교육의 장 신명초등학교입니다.
+                </p>
+                
+                <div style="margin: 30px 0;">
+                    <p class="welcome-text">우리학교는</p>
+                    <p class="welcome-text">
+                        소수로 탁월하고 배움을 즐기는 <span class="highlight-text">지혜로운 어린이</span><br>
+                        몸과 마음이 건강한 곧 꿈을 가지는 <span class="highlight-text">건강한 어린이</span><br>
+                        공감과 배려를 실천하고 다양성을 <span class="highlight-text">존중하는 바른인성 어린이</span>로
+                    </p>
+                    <p class="welcome-text">
+                        자라도록 교육자로 모든 사랑과 열정으로<br>
+                        온 힘을 모으고 있습니다.
+                    </p>
+                    <p class="welcome-text" style="margin-top: 20px;">감사합니다.</p>
+                </div>
+            </div>
+
+            <!-- 학교연혁 테이블 -->
+            <div class="glass-card">
+                <div class="table-header">📊 학교 연혁</div>
+                <table class="school-info-table">
+                    <thead>
+                        <tr>
+                            <th>년 월 일</th>
+                            <th>연 혁 개 요</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2004. 03. 01.</td>
+                            <td>신명초등학교 개교 (22학급)</td>
+                        </tr>
+                        <tr>
+                            <td>2006. 03. 01.</td>
+                            <td>양산신도시 수복교육지구 지정 신명분교</td>
+                        </tr>
+                        <tr>
+                            <td>2007. 03. 01.</td>
+                            <td>급식실 및 도급직원 식당 신축완료</td>
+                        </tr>
+                        <tr>
+                            <td>2009. 06. 01.</td>
+                            <td>가정중동특교 영어체험교실 운영</td>
+                        </tr>
+                        <tr>
+                            <td>2009. 09. 01.</td>
+                            <td>평교육 보급교육 설치</td>
+                        </tr>
+                        <tr>
+                            <td>2013. 03. 01.</td>
+                            <td>진로교육선도학교 지정운영</td>
+                        </tr>
+                        <tr>
+                            <td>2020. 02. 14.</td>
+                            <td>제16대 졸업식(졸업생 165명, 총 1,904명)</td>
+                        </tr>
+                        <tr>
+                            <td>2020. 03. 01.</td>
+                            <td>제6대 김명철 교장 부임</td>
+                        </tr>
+                        <tr>
+                            <td>2020. 03. 01.</td>
+                            <td>29학급 편성(유치원 1학급 포함)</td>
+                        </tr>
+                        <tr>
+                            <td>2021. 01. 15.</td>
+                            <td>제17대 졸업식(졸업생 111명, 총 2,015명)</td>
+                        </tr>
+                        <tr>
+                            <td>2021. 03. 01.</td>
+                            <td>26학급 편성(유치원 1학급 포함)</td>
+                        </tr>
+                        <tr>
+                            <td>2022. 02. 23.</td>
+                            <td>제18대 졸업식(졸업생 116명, 총 2,130명)</td>
+                        </tr>
+                        <tr>
+                            <td>2022. 03. 01.</td>
+                            <td>23학급 편성(유치원 1학급 포함)</td>
+                        </tr>
+                        <tr>
+                            <td>2022. 09. 01.</td>
+                            <td>제7대 이혜진 교장 부임</td>
+                        </tr>
+                        <tr>
+                            <td>2023. 01. 18.</td>
+                            <td>제19대 졸업식(졸업생 106명, 총 2,236명)</td>
+                        </tr>
+                        <tr>
+                            <td>2023. 03. 01.</td>
+                            <td>22학급 편성(유치원 1학급 포함)</td>
+                        </tr>
+                        <tr>
+                            <td>2024. 02. 15.</td>
+                            <td>제20대 졸업식(졸업생 100명, 총 2,336명)</td>
+                        </tr>
+                        <tr>
+                            <td>2024. 03. 01.</td>
+                            <td>제8대 이명희 교장 부임</td>
+                        </tr>
+                        <tr>
+                            <td>2024. 03. 01.</td>
+                            <td>25학급 편성(유치원 2학급 포함)</td>
+                        </tr>
+                        <tr>
+                            <td>2024. 03. 01.</td>
+                            <td>23학급 편성(유치원 2학급 포함)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- 푸터 -->
+    <footer>
+        <div class="footer-content">
+            <p>(50545) 경상남도 창산시 신평로 108, 신명초등학교 (명산동) 교무실: 055-365-7782 행정실: 055-365-7783 유치원: 055-365-7786 FAX:
+                055-365-7790(교무실) 055-365-7784(행정실)</p>
+            <p>Copyright (C) 신명초등학교 all rights reserved.</p>
+        </div>
+    </footer>
+</body>
+
+</html>
